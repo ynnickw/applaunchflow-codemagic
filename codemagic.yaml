@@ -14,3 +14,10 @@ workflows:
     artifacts:
       - store-screenshots/fastlane/**/*.png
       - store-screenshots/manifest.json
+  verify-export:
+    name: Verify screenshot export with sample data
+    environment:
+      node: 24.12.0
+    scripts:
+      - name: Verify Fastlane output without credentials
+        script: node smoke.mjs
