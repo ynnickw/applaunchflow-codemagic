@@ -1,0 +1,16 @@
+workflows:
+  store-screenshots:
+    name: Export localized store screenshots
+    environment:
+      node: 24.12.0
+      groups:
+        - applaunchflow
+      vars:
+        ALF_FORMATS: "ios.phone.6.9,android.phone"
+        ALF_LANGUAGES: "en,de"
+    scripts:
+      - name: Export verified Fastlane assets
+        script: node ./export.mjs
+    artifacts:
+      - store-screenshots/fastlane/**/*.png
+      - store-screenshots/manifest.json
